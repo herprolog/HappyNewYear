@@ -1,0 +1,9 @@
+{
+  "siteName": "Seasonal Greeting",
+  "defaultLocale": "ja",
+  "year": 2027,
+  "features": {
+    "reducedMotion": true,
+    "responsiveLayout": true
+  }
+}

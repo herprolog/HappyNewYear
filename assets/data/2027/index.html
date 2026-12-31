@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重要なお知らせ（愛）</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;font-family:"Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:radial-gradient(circle at 50% 0,#ff6f91,#8a1550 70%) fixed #8a1550;color:#4a2030;text-align:center;line-height:1.9;overflow-x:hidden;padding:16px}
+  main{max-width:520px;margin:0 auto}
+  section{position:relative;z-index:1;background:#fffaf5;border:4px solid #ffc857;border-radius:20px;padding:24px 14px;margin-bottom:16px}
+  h1{color:#ffe866;font-size:clamp(2.2rem,11vw,4rem);line-height:1.35;text-shadow:3px 3px 0 #8a1550,0 0 20px #ffb300}
+  h1 span{display:block;animation:slam .6s cubic-bezier(.2,1.6,.4,1) both}
+  h1 span:nth-child(2){animation-delay:.5s}
+  h2{font-size:1.2rem;color:#d6246e;margin-bottom:10px}
+  button{font:inherit;font-weight:bold;border:0;border-radius:99px;padding:11px 24px;margin:6px;cursor:pointer;background:#d6246e;color:#fff;box-shadow:0 4px 0 #7a0f3d}
+  .sub{background:#888;box-shadow:0 4px 0 #555}
+  .big{font-size:4.5rem;line-height:1.3;display:inline-block}
+  #hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff}
+  .pill{margin-top:12px;padding:6px 18px;background:#fffaf5;color:#d6246e;border:3px solid #ffc857;border-radius:99px;font-weight:bold;animation:slam .6s 1.4s both}
+  .beat{font-size:4rem;animation:beat .8s ease-in-out infinite}
+  @keyframes beat{50%{scale:1.2}}
+  @keyframes slam{from{opacity:0;transform:scale(3)}}
+  #meter{height:16px;background:#f3cfd9;border-radius:99px;overflow:hidden;margin:10px 0}
+  #bar{height:100%;width:0;background:linear-gradient(90deg,#ffc857,#d6246e);transition:width .4s}
+  .shake{animation:shake .15s linear 8}
+  @keyframes shake{25%{rotate:-10deg}75%{rotate:10deg}}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:left}
+  td{border-bottom:2px dashed #f3cfd9;padding:8px 4px;vertical-align:top}
+  td:first-child{font-weight:bold;color:#d6246e;width:38%}
+  #cover{position:fixed;inset:0;background:#d6246e;color:#fff;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.2rem}
+  [hidden]{display:none!important}
+  .start{background:#fffaf5;color:#d6246e;min-width:240px;margin-top:14px}
+  #no{position:relative;left:0;top:0;transition:left .15s,top .15s}
+  #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+  #mute{position:fixed;right:10px;top:10px;z-index:15;padding:5px 12px;background:#fff;color:#8a1550}
+  .fall{position:fixed;top:-50px;pointer-events:none;animation:fall 3.5s linear forwards;z-index:9}
+  @keyframes fall{to{translate:0 110vh;rotate:720deg}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="cover">
+  <span class="big">💌</span>
+  <p><strong>【超重要】</strong><br>彼女さま以外は<br>開封できない気持ちになる手紙</p>
+  <button class="start" id="withSound">🔊 音ありで開ける（推奨）</button>
+  <button class="start" id="noSound">🔇 音なしで開ける（照れ屋向け）</button>
+</div>
+<canvas id="fx"></canvas>
+<button id="mute" hidden>🔊 音あり</button>
+<main>
+<div id="hero" hidden>
+  <div class="beat">💘</div>
+  <h1><span>あけまして</span><span>だいすき！</span></h1>
+  <p>（おめでとうも言います。おめでとう）</p>
+  <p class="pill">去年はありがとう</p>
+  <p class="pill">今年もことよろ</p>
+  <p class="pill">祝🎉 付き合って7ヶ月<br>7ヶ月ありがとう！</p>
+</div>
+<section>
+  <h2>📊 交際7ヶ月 決算発表</h2>
+  <table>
+    <tr><td>好きの量</td><td>前月比で増加。7ヶ月連続の増収増益</td></tr>
+    <tr><td>会いたさ</td><td>計測器が壊れたため測定不能</td></tr>
+    <tr><td>にやけた回数</td><td>本人は「0回」と主張。周囲は否定</td></tr>
+    <tr><td>かわいいと思った回数</td><td>多すぎて経理が泣いています</td></tr>
+    <tr><td>今後の見通し</td><td>右肩上がり。下がる予定の欄は削除しました</td></tr>
+  </table>
+</section>
+<section>
+  <h2>⛩️ 彼女さま専用おみくじ</h2>
+  <p id="kuji-out" aria-live="polite">凶は職人が手作業で抜きました</p>
+  <button id="kuji">おみくじを引く</button>
+</section>
+<section>
+  <h2>🎰 2027年 初ガチャ</h2>
+  <div id="capsule" class="big">🔮</div>
+  <p id="gacha-out" aria-live="polite">石は不要。何回でも無料です</p>
+  <button id="gacha">ガチャを回す</button>
+</section>
+<section>
+  <h2>🔍 二人の相性診断</h2>
+  <p id="q">厳正なる科学的診断です</p>
+  <div id="opts"><button id="start">診断する</button></div>
+  <div id="meter"><div id="bar"></div></div>
+  <p id="score"></p>
+</section>
+<section>
+  <h2>最後にひとつ</h2>
+  <p><strong style="font-size:1.3rem">100年先でも<br>ずっといっしょにいよう</strong></p>
+  <button id="yes">いいよ</button>
+  <button id="no" class="sub">考えさせて</button>
+  <p id="answer" aria-live="polite"></p>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function rain(icons, n = 30) {
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('div');
+    e.className = 'fall';
+    e.textContent = icons[i % icons.length];
+    e.style.left = Math.random() * 95 + 'vw';
+    e.style.fontSize = 20 + Math.random() * 24 + 'px';
+    e.style.animationDelay = Math.random() * 1.5 + 's';
+    e.onanimationend = () => e.remove();
+    document.body.appendChild(e);
+  }
+}
+let ac, out, noise;
+function initAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  ac = new AC();
+  out = ac.createGain();
+  const comp = ac.createDynamicsCompressor();
+  out.connect(comp);
+  comp.connect(ac.destination);
+  noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+  const d = noise.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+function env(node, t, dur, vol) {
+  const g = ac.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  node.connect(g);
+  g.connect(out);
+  node.start(t);
+  node.stop(t + dur);
+}
+function tone(freq, delay = 0, dur = .8, type = 'triangle', vol = .2, endFreq) {
+  if (!ac) return;
+  const t = ac.currentTime + delay, o = ac.createOscillator();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+  env(o, t, dur, vol);
+}
+function hiss(t, dur, vol, freq) {
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter();
+  src.buffer = noise;
+  f.type = 'bandpass';
+  f.frequency.value = freq;
+  f.Q.value = .7;
+  src.connect(f);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  f.connect(g).connect(out);
+  src.start(t, Math.random() * .5);
+  src.stop(t + dur);
+}
+function brass(freq, delay, dur) {
+  const t = ac.currentTime + delay, f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'lowpass';
+  f.frequency.value = 2600;
+  g.gain.setValueAtTime(.001, t);
+  g.gain.linearRampToValueAtTime(.12, t + .03);
+  g.gain.setValueAtTime(.12, t + dur * .7);
+  g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  f.connect(g).connect(out);
+  [-6, 6].forEach(cents => {
+    const o = ac.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.value = freq;
+    o.detune.value = cents;
+    o.connect(f);
+    o.start(t);
+    o.stop(t + dur);
+  });
+}
+const bell = () => ac && [1568, 2093, 2637].forEach((f, i) => tone(f, i * .09, .9, 'sine', .15));
+function applause(delay, dur) {
+  for (let i = 0; i < dur * 70; i++) {
+    const x = Math.random() * dur;
+    hiss(ac.currentTime + delay + x, .05, .25 * (1 - x / dur) + .03, 1200 + Math.random() * 1800);
+  }
+}
+function fanfare() {
+  if (!ac) return;
+  [[392, 0, .18], [392, .2, .12], [392, .34, .12], [523, .5, .4], [659, .95, .18], [784, 1.15, 1.4]]
+    .forEach(([f, t, d]) => brass(f, t, d));
+  [523, 659, 1047].forEach(f => brass(f, 1.15, 1.4));
+  hiss(ac.currentTime + 1.15, 1.6, .35, 7000);
+  applause(1.6, 3);
+}
+const canvas = $('fx'), ctx = canvas.getContext('2d');
+let sparks = [], running = false;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+addEventListener('resize', resize);
+resize();
+function firework(x = innerWidth * (.15 + Math.random() * .7), y = innerHeight * (.1 + Math.random() * .4)) {
+  if (calm) return;
+  const hue = Math.random() * 360, n = 90;
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * 2 * i / n, v = (i % 3 ? 1 : .55) * (4 + Math.random() * 2);
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue: hue + Math.random() * 40 });
+  }
+  if (!running) { running = true; requestAnimationFrame(frame); }
+}
+function frame() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  sparks = sparks.filter(p => p.life > 0);
+  for (const p of sparks) {
+    ctx.strokeStyle = `hsla(${p.hue},100%,65%,${p.life})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    p.x += p.vx; p.y += p.vy; p.vx *= .96; p.vy = p.vy * .96 + .07; p.life -= .014;
+    ctx.lineTo(p.x - p.vx * 2, p.y - p.vy * 2);
+    ctx.stroke();
+  }
+  if (sparks.length) requestAnimationFrame(frame);
+  else { running = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+}
+function show(times) {
+  for (let i = 0; i < times; i++) setTimeout(firework, i * 550);
+}
+const scale = { C:523, D:587, E:659, G:784, A:880, c:1047, d:1175, e:1319 };
+const melody = ('E G A c A G E - D E G A G - - - ' +
+                'A c d e d c A - G A c d c - - - ').trim().split(' ');
+const bass = [131, 110, 147, 98, 110, 131, 147, 131];
+const STEP = .27;
+let bgm, step = 0, nextTime = 0;
+function startBgm() {
+  if (!ac || bgm) return;
+  nextTime = ac.currentTime + 3.5;
+  bgm = setInterval(() => {
+    if (nextTime < ac.currentTime) nextTime = ac.currentTime + .1;
+    while (nextTime < ac.currentTime + .4) {
+      const delay = nextTime - ac.currentTime, note = scale[melody[step % melody.length]];
+      if (note) tone(note, delay, .5, 'triangle', .09);
+      if (step % 4 === 0) tone(bass[(step / 4) % bass.length], delay, .9, 'sine', .16);
+      if (step % 2 === 1) hiss(nextTime, .05, .03, 8000);
+      step++;
+      nextTime += STEP;
+    }
+  }, 100);
+}
+document.addEventListener('visibilitychange', () => {
+  if (ac) document.hidden ? ac.suspend() : ac.resume();
+});
+let soundOn = false;
+function setSound(on) {
+  if (on && !ac) initAudio();
+  soundOn = on && !!ac;
+  if (ac) {
+    ac.resume();
+    out.gain.value = soundOn ? 1 : 0;
+    startBgm();
+  }
+  $('mute').textContent = soundOn ? '🔊 音あり' : '🔇 音なし';
+}
+$('mute').onclick = () => setSound(!soundOn);
+function openLetter(withSound) {
+  $('cover').hidden = true;
+  $('hero').hidden = false;
+  $('mute').hidden = false;
+  setSound(withSound);
+  fanfare();
+  show(8);
+  setInterval(() => { if (!document.hidden && scrollY < innerHeight) firework(); }, 1500);
+  rain(['💕','💘','🐑','✨','🎉','🌸'], 40);
+}
+$('hero').hidden = true;
+$('withSound').onclick = () => openLetter(true);
+$('noSound').onclick = () => openLetter(false);
+const pick = list => list[Math.floor(Math.random() * list.length)];
+function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+const kuji = [
+  ['大吉','恋愛運：すでに当たりを引いています（僕）'],
+  ['超大吉','金運：彼氏がスイーツをおごります'],
+  ['爆大吉','健康運：笑いすぎによる腹筋痛に注意'],
+  ['鬼大吉','待ち人：もう来ています。たぶん連絡を待っています'],
+  ['限界突破大吉','失せ物：僕の心。返さなくていいです'],
+  ['大吉 of 大吉','旅行運：行きたい場所を言うと実現に近づきます']
+];
+$('kuji').onclick = () => {
+  const [rank, text] = pick(kuji);
+  $('kuji-out').innerHTML = `<strong style="font-size:1.8rem;color:#d6246e">${rank}</strong><br>${text}`;
+  $('kuji').textContent = 'もっと大吉を引く';
+  bell();
+};
+const items = [
+  ['N','🍙','おにぎり一口あげる権利'],
+  ['N','🧦','彼氏の「今日もかわいい」'],
+  ['R','🍰','ケーキを食べに行く約束'],
+  ['R','💆','肩もみ（気持ちは全力）'],
+  ['SR','🗾','どこか遠くへ行くデート'],
+  ['SR','🍽','ちょっといいごはん'],
+  ['SSR','💐','本気の「いつもありがとう」'],
+  ['UR','🙋','彼氏（返品不可）']
+];
+$('gacha').onclick = () => {
+  $('gacha').disabled = true;
+  $('capsule').textContent = '🔮';
+  $('gacha-out').textContent = 'ガラガラガラ…';
+  shake($('capsule'));
+  setTimeout(() => {
+    const [rare, icon, name] = pick(items);
+    $('capsule').textContent = icon;
+    $('gacha-out').innerHTML = `<strong>【${rare}】</strong>${name}`;
+    $('gacha').disabled = false;
+    $('gacha').textContent = 'もう一回まわす';
+    if (rare.includes('SR') || rare === 'UR') { fanfare(); show(3); } else bell();
+  }, 1200);
+};
+const quiz = [
+  ['朝ごはんは？', ['パン派','ごはん派']],
+  ['休みの日は？', ['お出かけ','ごろごろ']],
+  ['犬と猫なら？', ['犬','猫']],
+  ['彼氏のことは？', ['好き','大好き']]
+];
+const results = [
+  [120, '相性：良好'], [500, '相性：抜群'], [3000, '相性：異常値'],
+  [10000, 'もう結婚すべき'], [530000, '結婚すべきどころか、来世も予約すべき'],
+  [100000000, '測定器が爆発しました💥 国が保護すべき二人です']
+];
+let n = 0;
+function ask() {
+  const [q, choices] = quiz[n];
+  $('q').textContent = `第${n + 1}問：${q}`;
+  $('opts').replaceChildren(...choices.map(c => {
+    const btn = document.createElement('button');
+    btn.textContent = c;
+    btn.onclick = () => {
+      tone(500 + n * 150, 0, .2, 'square', .08);
+      $('bar').style.width = (n + 1) * 25 + '%';
+      $('score').textContent = `現在の相性 ${[80, 100, 300, 999][n]}%`;
+      if (++n < quiz.length) return ask();
+      reveal();
+    };
+    return btn;
+  }));
+}
+function reveal() {
+  $('q').textContent = '集計中…';
+  $('opts').replaceChildren();
+  results.forEach(([p, text], i) => setTimeout(() => {
+    $('score').innerHTML = `<strong style="font-size:1.6rem;color:#d6246e">${p.toLocaleString()}%</strong><br>${text}`;
+    shake($('score'));
+    tone(400 + i * 180, 0, .25, 'square', .1);
+    if (i === results.length - 1) {
+      $('q').textContent = '診断結果';
+      fanfare();
+      show(6);
+      const again = document.createElement('button');
+      again.textContent = 'もう一度診断する（下がりません）';
+      again.onclick = () => { n = 0; $('bar').style.width = '0'; $('score').textContent = ''; ask(); };
+      $('opts').replaceChildren(again);
+    }
+  }, 700 + i * 1100));
+}
+$('start').onclick = ask;
+let escapes = 0;
+const excuses = ['まって','そこをなんとか','おやつあげる','肩もむから','一生のお願い','100年分のお願い'];
+function agree() {
+  $('answer').textContent = '契約成立🎉 解約窓口は101年後に開設予定です。';
+  $('no').hidden = true;
+  fanfare();
+  show(10);
+  rain(['💕','💘','🐑','🎉','💍'], 70);
+}
+$('yes').onclick = agree;
+$('no').onclick = () => {
+  if (escapes < excuses.length) {
+    $('no').textContent = excuses[escapes++];
+    $('no').style.left = (Math.random() * 140 - 70) + 'px';
+    $('no').style.top = (Math.random() * 80 - 20) + 'px';
+    tone(300 + escapes * 120, 0, .12, 'square', .08);
+    return;
+  }
+  $('no').textContent = 'やっぱり いいよ';
+  $('no').style.left = $('no').style.top = '0';
+  $('no').onclick = agree;
+};
+</script>
+</body>
+</html>

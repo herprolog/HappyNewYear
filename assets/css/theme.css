@@ -1,0 +1,8 @@
+/* Shared presentation tokens for the static site. */
+:root {
+  color-scheme: light;
+  --page-width: 56rem;
+  --space-unit: 1rem;
+}
+* { box-sizing: border-box; }
+img, canvas, video { max-width: 100%; }
